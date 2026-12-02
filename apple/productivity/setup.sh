@@ -74,6 +74,9 @@ mkdir "${HOME}/go"
 mkdir -p ~/src/zenable
 wget -O ~/src/zenable/.gitconfig https://raw.githubusercontent.com/JonZeolla/Configs/main/apple/productivity/.zenablegitconfig
 curl -fsSL https://cli.zenable.app/install.sh | bash
+# Opengrep runs Zenable's Semgrep verifier rules. No brew formula; latest release,
+# signature required (cosign comes from brew above).
+curl -fsSL https://raw.githubusercontent.com/opengrep/opengrep/main/install.sh | bash -s -- --verify-signatures
 # Dogwood reference CLI, for checking generated Dogwood guardrails locally.
 # Source-only on purpose: the crate sets publish = false, and upstream ships no
 # releases and no brew formula, so there is nothing to install from. --force
