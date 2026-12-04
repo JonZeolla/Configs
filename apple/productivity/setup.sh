@@ -133,7 +133,7 @@ chmod 0755 ~/.claude/statusline.sh
 # The deny list is merged into whatever is already there, so re-running never drops a local entry.
 # Resolving GitHub review threads, merging PRs, and AWS login/config stay with me, never the agent.
 [ -f ~/.claude/settings.json ] || echo '{}' >~/.claude/settings.json
-jq --arg cmd "$HOME/.claude/statusline.sh" --argjson deny "$agent_deny_list" '.statusLine = {type:"command", command:$cmd, padding:0} | .outputStyle = "Concise" | .attribution = {commit:"", pr:""} | .env.ENABLE_LSP_TOOL = "1" | .env.CLAUDE_CODE_PLUGIN_DIRS = "~/.claude/mods/review-queue" | .subagentPromptCacheTtl = "1h" | .autoCompactWindow = 600000
+jq --arg cmd "$HOME/.claude/statusline.sh" --argjson deny "$agent_deny_list" '.statusLine = {type:"command", command:$cmd, padding:0} | .outputStyle = "Concise" | .attribution = {commit:"", pr:""} | .env.ENABLE_LSP_TOOL = "1" | .env.CLAUDE_CODE_PLUGIN_DIRS = "~/.claude/mods/review-queue:~/.claude/mods/sticky-notes" | .subagentPromptCacheTtl = "1h" | .autoCompactWindow = 600000
   | .permissions.deny = ((.permissions.deny // []) + $deny | unique)' \
   ~/.claude/settings.json >~/.claude/settings.json.tmp && mv ~/.claude/settings.json.tmp ~/.claude/settings.json
 

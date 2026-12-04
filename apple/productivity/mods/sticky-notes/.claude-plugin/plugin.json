@@ -1,0 +1,6 @@
+{
+  "name": "sticky-notes",
+  "version": "0.1.0",
+  "description": "A scratch pad for each session: a 📓 at the bottom right, beside the prompt, opens and closes a small note above the prompt; the note is kept with the conversation",
+  "types": "./types/index.d.ts"
+}
