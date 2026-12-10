@@ -7,6 +7,8 @@ const GLYPH = 'glyph'
 // An emoji is two cells wide.
 const GLYPH_COLUMNS = 2
 const FIELD = 'note'
+const PANE = 'note'
+const TITLE = '📓 Scratch pad'
 const ROWS = 5
 const COLUMNS = 60
 
@@ -15,6 +17,11 @@ const note = atom({ plugin: 'sticky-notes', key: 'note' } as const, '')
 const draft = atom(DRAFT, null as Draft)
 const isOpen = atom({ plugin: 'sticky-notes', key: 'isOpen' } as const, false)
 
+const save = async ($: StateDollar, text: string) => {
+  await update($, note, () => text, { lasts: 'transcript' })
+  await update($, draft, () => null, { lasts: 'transcript' })
+}
+
 // The field is seeded with `note` and holds its own text while typed in: a
 // new seed mid-edit would replace that text and move the cursor. So typing
 // goes to `draft`, which no drawing reads, and joins `note` only here, at a
@@ -22,8 +29,7 @@ const isOpen = atom({ plugin: 'sticky-notes', key: 'isOpen' } as const, false)
 const settle = async ($: StateDollar) => {
   const typed = await read($, draft)
   if (typed === null) return
-  await update($, note, () => typed, { lasts: 'transcript' })
-  await update($, draft, () => null, { lasts: 'transcript' })
+  await save($, typed)
 }
 
 export const register: Register = on => {
@@ -36,14 +42,55 @@ export const register: Register = on => {
 
   on('ui.message', async ($, e, next) => {
     if (e.element !== GLYPH) return next(e)
-    if (await read($, isOpen)) {
+    const isPaneOpen = (await $.ui.panes()).some(pane => pane.id === PANE)
+    if (isPaneOpen || (await read($, isOpen))) {
       await update($, isOpen, () => false)
+      if (isPaneOpen) await $.ui.close({ id: PANE })
       await settle($)
-    } else {
-      await settle($)
+      return next(e)
+    }
+    await settle($)
+    // Only a pane may ask for the keyboard: the band above the prompt gets it
+    // from the person's own click alone. A terminal too narrow to place the
+    // pane gets the note in the band instead.
+    const opened = await $.ui.open({ id: PANE, title: TITLE, focus: true, rows: ROWS, columns: COLUMNS })
+    if (!opened.isPlaced) {
+      await $.ui.close({ id: PANE })
       await update($, isOpen, () => true)
     }
     return next(e)
+  })
+
+  // The pane's own close mark: what was typed is the note.
+  on('ui.close', { id: PANE }, async ($, e, next) => {
+    const closed = await next(e)
+    await settle($)
+    return closed
+  })
+
+  on('ui.render', { component: 'Pane', requestId: PANE }, async ($, e) => {
+    const { Box, Input } = $.ui.resolve(e)
+    const seed = await read($, note)
+    const isInline = e.props.placement === 'inline'
+    return (
+      <Box flexDirection="column" width={e.props.bodyColumns}>
+        <Input
+          key={FIELD}
+          rows={Math.max(1, isInline ? Math.min(ROWS, e.props.scroll.bodyRows) : e.props.scroll.bodyRows - 2)}
+          value={seed}
+          placeholder="Scratch pad for this session"
+          submitLabel="save"
+          autoFocus
+          onInput={value => {
+            void $.state.set(DRAFT, value, { lasts: 'transcript' })
+          }}
+          onSubmit={async value => {
+            await save($, value)
+            await $.ui.close({ id: PANE })
+          }}
+        />
+      </Box>
+    )
   })
 
   on('ui.render', { component: 'BesidePrompt' }, ($, e, next) => {
@@ -89,8 +136,7 @@ export const register: Register = on => {
             }}
             onSubmit={async value => {
               await update($, isOpen, () => false)
-              await update($, note, () => value, { lasts: 'transcript' })
-              await update($, draft, () => null, { lasts: 'transcript' })
+              await save($, value)
             }}
           />
         </Box>
