@@ -11,6 +11,8 @@ const PANE = 'note'
 const TITLE = '📓 Scratch pad'
 const ROWS = 5
 const COLUMNS = 60
+// The pane beside the transcript takes its columns from it, so it asks for fewer.
+const PANE_COLUMNS = 30
 
 const DRAFT = { plugin: 'sticky-notes', key: 'draft' } as const
 const note = atom({ plugin: 'sticky-notes', key: 'note' } as const, '')
@@ -53,7 +55,7 @@ export const register: Register = on => {
     // Only a pane may ask for the keyboard: the band above the prompt gets it
     // from the person's own click alone. A terminal too narrow to place the
     // pane gets the note in the band instead.
-    const opened = await $.ui.open({ id: PANE, title: TITLE, focus: true, rows: ROWS, columns: COLUMNS })
+    const opened = await $.ui.open({ id: PANE, title: TITLE, focus: true, rows: ROWS, columns: PANE_COLUMNS })
     if (!opened.isPlaced) {
       await $.ui.close({ id: PANE })
       await update($, isOpen, () => true)
@@ -78,7 +80,7 @@ export const register: Register = on => {
           key={FIELD}
           rows={Math.max(1, isInline ? Math.min(ROWS, e.props.scroll.bodyRows) : e.props.scroll.bodyRows - 2)}
           value={seed}
-          placeholder="Scratch pad for this session"
+          placeholder="Scratch pad"
           submitLabel="save"
           autoFocus
           onInput={value => {
