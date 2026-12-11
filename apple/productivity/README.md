@@ -37,6 +37,7 @@
     1.  Update the Favorites list on the left
     1.  Customize the toolbar to add Path, View, Group, Action, and then Search (right click > Customize Toolbar...)
 1.  Configure the OS manually.
+    1.  Exclude `~/src` from Spotlight indexing. Open **System Settings > Spotlight > Search Privacy**, click **+**, then press **Shift+Command+G** and enter `~/src`. Select the folder and click **Done**.
     1.  In Dock & Menu Bar, Disable "Automatically rearrange Spaces based on most recent use" and "Automatically hide and show the Dock"
     1.  Speed up desktop switching via Display --> Refresh Rate --> Change from ProMotion to 60 Hertz.
     1.  In Control Center enable "Display the time with seconds" and set "Show volume in the menu bar" to "Always show..."
