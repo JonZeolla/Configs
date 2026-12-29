@@ -93,11 +93,6 @@ mkdir -p ~/src/sans ~/Documents/sans
 wget -O ~/Documents/sans/Cloud\ Ace\ Final.png https://raw.githubusercontent.com/JonZeolla/Configs/main/apple/productivity/Cloud%20Ace%20Final.png
 wget -O ~/src/sans/.gitconfig https://raw.githubusercontent.com/JonZeolla/Configs/main/apple/productivity/.sansgitconfig
 
-# Seiso
-mkdir -p ~/src/seiso ~/Documents/seiso
-wget -O ~/Documents/seiso/seiso-enso.png https://raw.githubusercontent.com/JonZeolla/Configs/main/apple/productivity/seiso-enso.png
-wget -O ~/src/seiso/.gitconfig https://raw.githubusercontent.com/JonZeolla/Configs/main/apple/productivity/.seisogitconfig
-
 # prompts
 mkdir -p ~/prompts
 cp -R "$(dirname "$0")/prompts/"* ~/prompts/

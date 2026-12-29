@@ -19,7 +19,7 @@ wget -O ~/.bashrc https://raw.githubusercontent.com/jonzeolla/configs/master/app
 wget -O ~/.bash_prompt https://raw.githubusercontent.com/jonzeolla/configs/master/apple/productivity/.bash_prompt
 source ~/.bash_profile
 wget -O ~/.screenrc https://raw.githubusercontent.com/jonzeolla/configs/master/apple/productivity/.screenrc
-mkdir -p ~/bin ~/etc ~/src/testing ~/src/seiso
+mkdir -p ~/bin ~/etc ~/src/testing
 
 ## Clone some repos
 cd ~/src
@@ -28,11 +28,9 @@ git clone https://github.com/apache/metron-bro-plugin-kafka
 git clone https://github.com/bro/bro --recurse-submodules
 git clone https://github.com/jonzeolla/configs ~/src/jonzeolla/configs/
 git clone https://github.com/jonzeolla/development ~/src/jonzeolla/development/
-git clone https://github.com/seisollc/probemon ~/src/seiso/probemon/ --recurse-submodules
 
 ## Setup git
 wget -O ~/.gitconfig https://raw.githubusercontent.com/JonZeolla/Configs/master/apple/productivity/.gitconfig
-wget -O ~/src/seiso/.gitconfig https://raw.githubusercontent.com/JonZeolla/Configs/master/apple/productivity/.seisogitconfig
 
 ## Setup GnuPG
 mkdir ~/.gnupg
