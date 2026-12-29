@@ -49,5 +49,10 @@
   forceSignAnnotated = true
 [fetch]
   tags = true
+  parallel = 0
+[checkout]
+  workers = 0
+[submodule]
+  fetchJobs = 0
 [url "git@gitlab-zenable-demo:zenable-demo/"]
 	insteadOf = git@gitlab.com:zenable-demo/
